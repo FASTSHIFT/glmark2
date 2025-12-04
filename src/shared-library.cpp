@@ -45,6 +45,7 @@ bool SharedLibrary::open(const char *libName)
     handle_ = LoadLibraryA(libName);
 #else
     handle_ = dlopen(libName, RTLD_NOW | RTLD_NODELETE);
+    if(!handle_)  printf("%s: load %s failed: %s\n", __func__, libName, dlerror());
 #endif
     return (handle_ != nullptr);
 }
@@ -52,6 +53,7 @@ bool SharedLibrary::open(const char *libName)
 bool SharedLibrary::open_from_alternatives(std::initializer_list<const char*> alt_names)
 {
     for (const char *name : alt_names) {
+        printf("%s: %s\n", __func__, name);
         if (open(name))
             return true;
     }

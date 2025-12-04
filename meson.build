@@ -8,6 +8,11 @@ project(
 
 cpp = meson.get_compiler('cpp')
 
+fs_dep = cpp.find_library('stdc++fs', required: false)  
+if fs_dep.found()  
+    add_project_link_arguments('-lstdc++fs', language: 'cpp')  
+endif
+
 full_version = meson.project_version() + get_option('version-suffix')
 add_global_arguments('-DGLMARK_VERSION="@0@"'.format(full_version), language : 'cpp')
 
